@@ -5,7 +5,7 @@ struct TpCaixa{
 };
 
 struct TpDesc{
-	TpCaixa *ant,*prox;
+	TpCaixa *inicio,*fim;
 };
 
 TpCaixa *novaCaixa(char nome[20]){
@@ -48,11 +48,18 @@ void inserirFim(TpDesc &d, char nome[20]){
 	}
 }
 
-void excluirInicio(TpDesc &d, char nome[20]){
+void excluirInicio(TpDesc &d){
+	TpCaixa *temp;
 	if(d.inicio!=NULL){
-		d.inicio = d.inicio->prox;
-		delete(d.inicio->ant);
-		d.inicio->ant = NULL;
+		temp = d.inicio;
+		d.inicio = temp->prox;
+		if(d.inicio==NULL){ //era o unico
+			d.fim = NULL;
+		}
+		else{
+			d.inicio->ant = NULL;
+		}
+		delete(temp);
 	}
 }
 
@@ -64,11 +71,18 @@ void elementoFim(TpDesc &d, char nome[20]){
 	strcpy(nome,d.fim->nome);
 }
 
-void excluirFim(TpDesc &d, char nome[20]){
+void excluirFim(TpDesc &d){
+	TpCaixa *temp;
 	if(d.fim!=NULL){
-		d.fim=d.fim->ant;
-		delete(d.fim->prox);
-		d.fim->prox = NULL;
+		temp = d.fim;
+		d.fim = temp->ant;
+		if(d.fim==NULL){ //era o unico
+			d.inicio = NULL;
+		}
+		else{
+			d.fim->prox = NULL;
+		}
+		delete(temp);
 	}
 }
 

@@ -46,7 +46,7 @@ int retirar(TpFilaCirc &f){
 }
 
 bool filaCheia(int qtde){
-	return qtde == MAXFILA-1;
+	return qtde == MAXFILA;
 }
 
 bool filaVazia(int qtde){

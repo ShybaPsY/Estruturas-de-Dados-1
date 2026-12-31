@@ -1,6 +1,4 @@
 
-
-
 struct TpCaixa{
 	TpCaixa *prox;
 	int valor;
@@ -30,8 +28,8 @@ void inserir(TpDesc &d, int aux){
 		d.inicio = d.fim = caixa;
 	}
 	else{
-		caixa->prox = d.inicio;
-		d.inicio = caixa;
+		d.fim->prox = caixa;
+		d.fim=caixa;
 	}
 }
 
@@ -45,19 +43,26 @@ void excluir(TpDesc &d, int aux){
 	}
 	else{
 		if(d.inicio->valor == aux){
-			atual = d.inicio->prox; 
-			delete(d.inicio);
-			d.inicio = atual;
+			atual = d.inicio;
+			d.inicio=atual->prox;
+			if(d.inicio == NULL){
+				d.fim = NULL;
+			}
+			delete(atual);
+			printf("Valor excluido\n");
 		}
 		else{
 			atual=d.inicio;
-			while(atual->prox != d.fim && atual->prox->valor!=aux){
+			while(atual->prox != NULL && atual->prox->valor!=aux){
 				atual=atual->prox;
 			}
-			if(atual->prox->valor !=aux){
-				printf("Valor não existe\n");
+			if(atual->prox == NULL){
+				printf("Valor nao existe\n");
 			}
 			else{
+				if(atual->prox == d.fim){
+					d.fim = atual;
+				}
 				TpCaixa *temp=atual->prox;
 				atual->prox=temp->prox;
 				delete(temp);
@@ -69,33 +74,12 @@ void excluir(TpDesc &d, int aux){
 
 TpCaixa *buscaExaustiva(TpDesc &d, int aux){
 	
-	TpCaixa *atual;
+	TpCaixa *atual = d.inicio;
 	
-	if(d.inicio == NULL){
-		return NULL;
+	while(atual != NULL && atual->valor != aux){
+		atual = atual->prox;
 	}
-	else{
-		if(d.inicio->valor == aux){
-			return d.inicio;
-		}
-		else{
-			if(d.fim->valor == aux){
-				return d.fim;
-			}
-			else{
-				atual=d.inicio->prox;
-				while(atual != d.fim && atual->valor!=aux){
-					atual=atual->prox;
-				}
-				if(atual == d.fim){
-					return NULL;
-				}
-				else{
-					return atual;
-				}
-			}
-		}
-	}
+	return atual;
 }
 
 void alterar(TpDesc &d, int aux, int valor){
@@ -106,31 +90,15 @@ void alterar(TpDesc &d, int aux, int valor){
 		printf("Lista Vazia\n");
 	}
 	else{
-		if(d.inicio->valor == aux){
-			d.inicio->valor = valor;
-			printf("Valor Alterado\n");
+		atual = buscaExaustiva(d, aux);
+		if(atual == NULL){
+			printf("Valor nao existe\n");
 		}
 		else{
-			if(d.fim->valor == aux){
-				d.fim->valor = valor;
-				printf("Valor Alterado\n");
-			}
-			else{
-				atual = d.inicio->prox;
-				while(atual!=d.fim && atual->valor != aux){
-					atual = atual->prox;
-				}
-				if(atual == d.fim){
-					printf("Valor Nao Existe\n");
-				}
-				else{
-					atual->valor = valor;
-					printf("Valor alterado\n");
-				}
-			}
+			atual->valor = valor;
+			printf("Valor alterado\n");
 		}
 	}
-	
 }
 
 void exibir(TpDesc &d){
@@ -149,28 +117,11 @@ void exibir(TpDesc &d){
 	}
 }
 
-void exibirInvertido(TpCaixa c){
+void exibirInvertido(TpCaixa *c){
 	
-	if(c->prox!=NULL){
+	if(c!=NULL){
 		exibirInvertido(c->prox);
+		printf("Valor: %d\n",c->valor);
 	}
-	printf("Valor: %d\n",c->valor);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
