@@ -21,7 +21,7 @@ Cada exercício fica na sua pasta, com o `main.cpp` e o TAD em um `.h`. Os progr
 | `Exercicios ARQUIVO BINARIO` | cadastro de cidades e controle de vendas por vendedor e mês |
 | `Exercicios ARQUIVO TEXTO` | 28 exercícios em um menu só: criptografia, grep, sed, conferir apostas, traduzir, visualizador com paginação e outros |
 | `Exercicios PILHA` | concatenar e excluir da pilha, expressão pós-fixada, várias pilhas em um vetor, palíndromo, Hanói e pilha com arquivo texto |
-| `Exercicios FILA 1` | fila estática |
+| `Exercicios FILA 1` | fila estática e semáforo em que ambulância e bombeiro passam na frente |
 | `Exercicios FILA Circular` | semáforo, processador, supermercado, pedágio, fila circular com prioridades |
 | `Exercicios RECURSIVIDADE` | MDC, potência, Hanói, Fibonacci, passeio do cavalo, 8 rainhas e labirinto |
 | `Exercicios Lista Dinamica` | pilha, filas e listas dinâmicas: simples, duplas, circulares, com prioridades e com descritor |

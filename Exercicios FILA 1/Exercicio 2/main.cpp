@@ -11,28 +11,42 @@
 
 
 void sortearCarro(TpCarro &carro){
-	srand(time(0));
-	int op = rand()%5;
+	int op = rand()%7;
 	
 	switch(op){
 		case 0:{
 			strcpy(carro.nome, "Fusca");
+			carro.prioridade = 0;
 			break;
 		}
 		case 1:{
 			strcpy(carro.nome, "Camaro");
+			carro.prioridade = 0;
 			break;
 		}
 		case 2:{
 			strcpy(carro.nome, "Corolla");
-			break;
+			carro.prioridade = 0;
+			break;	
 		}
 		case 3:{
 			strcpy(carro.nome, "Civic");
+			carro.prioridade = 0;
 			break;
 		}
 		case 4:{
 			strcpy(carro.nome, "Jeep");
+			carro.prioridade = 0;
+			break;
+		}
+		case 5:{
+			strcpy(carro.nome, "Ambulancia");
+			carro.prioridade = 2;
+			break;
+		}
+		case 6:{
+			strcpy(carro.nome, "Bombeiro");
+			carro.prioridade = 1;
 			break;
 		}
 	}
@@ -73,22 +87,9 @@ int main(){
 			if(semaforo == 7)
 				semaforo = -1;
 		semaforo++;
-		Sleep(1000);
+		Sleep(500);
 	}while(!kbhit());
 	getch();
 	getch();
 	return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
