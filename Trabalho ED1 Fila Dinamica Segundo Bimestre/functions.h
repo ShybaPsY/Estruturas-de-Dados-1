@@ -4,11 +4,14 @@
 
 void adicionarDevs(TpDescDev &d){
 	char nomeAux[50];
+	gotoxy(45, 5);
 	printf("Digite o nome do dev a ser adicionado: ");
 	gets(nomeAux);
 	while(strcmp(nomeAux, "\0")!=0){
 		inserirDev(d, nomeAux);
+		gotoxy(45, 7);
 		printf("Dev adicionado");
+		gotoxy(45, 5);
 		printf("Digite o nome do dev a ser adicionado: ");
 		gets(nomeAux);
 	}
@@ -23,8 +26,8 @@ void getNomeArq(char nome[100]){
 	
 	textcolor(7);
 	
-	gotoxy(7, 14);
-	printf("Nome do arquivo a ser atualizado: ");
+	gotoxy(57, 12);
+	printf("Arquivo a ser atualizado: ");
 	fflush(stdin);
 	gets(aux);
 	
@@ -33,11 +36,11 @@ void getNomeArq(char nome[100]){
 		FILE *auxArq = fopen(aux, "r+");
 		
 		if(auxArq == NULL){
-			gotoxy(7, 26);
+			gotoxy(57, 14);
 			printf("Arquivo invalido!");
 		}
 		else{
-			gotoxy(7, 26);
+			gotoxy(57, 14);
 			printf("Arquivo valido!");
 			strcpy(nome, aux);
 		}
@@ -69,6 +72,66 @@ TpCaixaTarefa *retirarArq(FILE *arq){
 	return caixa;
 }
 
+void relatorio(TpDescDev d){
+	TpCaixaDev *atual;
+	TpCaixaTarefa *aux;
+	clock_t tempo2=0, tempo1=0, tempo0=0;
+	int cont2=0, cont1=0, cont0=0, contAux=0;
+	atual = d.inicio;
+	printf("Tarefas por Tipo:");
+	while(atual!=NULL){
+		aux = atual->descTarefas.inicio;
+		while(aux!=NULL){
+			if(aux->prioridade == 2){
+				cont2++;
+			}
+			else{
+				if(aux->prioridade ==1){
+					cont1++;
+				}
+				else{
+					cont0++;
+				}
+			}
+			aux=aux->prox;
+		}
+	}
+	printf("Critico: %d Importante: %d Melhoria: %d", cont2, cont1, cont0);
+	printf("Numero Total de tarefas concluidas por desenvolvedor:");
+	atual = d.inicio;
+	while(atual!=NULL){
+		aux=atual->descTarefas.inicio;
+		while(aux!=NULL){
+			contAux++;
+		}
+		printf("Nome: %s  Quantidade: %d",atual->nome,contAux);
+	}
+	
+	while(atual!=NULL){
+		aux = atual->descTarefas.inicio;
+		while(aux!=NULL){
+			if(aux->prioridade == 2){
+				tempo2+= (aux->fim - aux->inicio);
+			}
+			else{
+				if(aux->prioridade ==1){
+					tempo1+= (aux->fim - aux->inicio);
+				}
+				else{
+					tempo0+= (aux->fim - aux->inicio);
+				}
+			}
+			aux=aux->prox;
+		}
+	}
+	printf("Tempo medio para Critico: %.2f Importante: %.2f Melhoria: %.2f", tempo2/CLOCKS_PER_SEC, tempo1/CLOCKS_PER_SEC, tempo0/CLOCKS_PER_SEC);
+	printf("Numero de tarefas não concluidas:");
+	atual = d.inicio;
+	while(atual!=NULL){
+		printf("%s quantidade %d", atual->descTarefas.qtde);
+	}
+}
+
 void simular(TpDescDev &dev, char nomeArq[50]){
 	int duracao;
 	char op = 'N', op2, nome[50];
@@ -80,12 +143,15 @@ void simular(TpDescDev &dev, char nomeArq[50]){
 	
 	adicionarDevs(dev);
 	if(devVazio(dev)){
+		gotoxy(45, 9);
 		printf("Nenhum dev adicionado");
 		getch();
 	}
 	else{
-		printf("Digite o tempo de duracao da simulacao");
+		gotoxy(45, 9);
+		printf("Digite o tempo de duracao da simulacao: ");
 		scanf("%d",&duracao);
+		limpaAreaExecucao();
 		while(duracao>0 && op == 'N'){
 			do{
 				atual=dev.inicio;
@@ -98,7 +164,6 @@ void simular(TpDescDev &dev, char nomeArq[50]){
 					}
 					atual=atual->prox;
 				}
-				//printf("asdasda\n");
 				atual=dev.inicio;
 				while(atual!=NULL){
 					if(!tarefaVazia(dev, atual->nome)){
@@ -106,6 +171,7 @@ void simular(TpDescDev &dev, char nomeArq[50]){
 						if(atual->descTarefas.inicio->tempo == 0){
 							atual->descTarefas.inicio->fim = clock() - clockEspera;
 							concluirTarefa(dev, atual->nome);
+							limpaAreaExecucao();
 						}
 					}
 					atual=atual->prox;
@@ -118,12 +184,15 @@ void simular(TpDescDev &dev, char nomeArq[50]){
 				Sleep(500);
 			}while(!kbhit() && !devsSemTarefas(dev));
 			aux = clock();
+			gotoxy(45, 11);
 			printf("Deseja parar a simulacao?");
 			op = toupper(getch());
 			if(op == 'N'){
+				gotoxy(45, 12);
 				printf("Deseja excluir um dev?");
 				op2 = toupper(getch());
 				if(op2 == 'S'){
+					gotoxy(45, 13);
 					printf("Qual dev deseja excluir?");
 					gets(nome);
 					excluirDev(dev, nome);

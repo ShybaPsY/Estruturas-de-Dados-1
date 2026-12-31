@@ -1,5 +1,6 @@
 #include<time.h>
 #include<string.h>
+#include "moldura.h"
 
 struct TpData{
 	int dia;
@@ -311,23 +312,27 @@ TpCaixaTarefa *retirarTarefa(TpDescDev &dev, char nome[50]){
 	return aux;
 }
 
-void exibirTarefas(TpCaixaTarefa *aux){
+void exibirTarefas(TpCaixaTarefa *aux, int y){
 	if(aux != NULL){
+		gotoxy(40, y);
 		printf("Prioridade: %d Tempo: %d Descricao: %s Responsavel: %s data: %d-%d-%d\n", aux->prioridade, aux->tempo, aux->desc, aux->responsavel, aux->data.dia, aux->data.mes, aux->data.ano);
-		exibirTarefas(aux->prox);
+		if(y==23)
+			y=6;
+		exibirTarefas(aux->prox, ++y);
 	}
 }
 
 void exibirDev(TpDescDev dev, char nome[50]){
 	
 	if(strcmp(dev.inicio->nome,nome) == 0){  //Verifica se é o dev no incio
+	
 		printf("\tDev %s\n",dev.inicio->nome);
-		exibirTarefas(dev.inicio->descTarefas.inicio);
+		exibirTarefas(dev.inicio->descTarefas.inicio, 6);
 	}
 	else{
 		if(strcmp(dev.fim->nome,nome) == 0){
 			printf("\tDev %s\n",dev.fim->nome);
-			exibirTarefas(dev.fim->descTarefas.inicio);
+			exibirTarefas(dev.fim->descTarefas.inicio, 6);
 		}
 		else{
 			TpCaixaDev *aux;
@@ -337,7 +342,7 @@ void exibirDev(TpDescDev dev, char nome[50]){
 			}
 			if(aux!=NULL){
 				printf("\tDev %s\n",aux->nome);
-				exibirTarefas(aux->descTarefas.inicio);
+				exibirTarefas(aux->descTarefas.inicio, 6);
 			}
 		}
 	}
