@@ -1,38 +1,41 @@
-#define MAXFILA 100
+#define MAXFILA 10
 
-
-struct TpFilaCirc{
-	int fila[MAXFILA];
-	int inicio, fim, qtde;
+struct TpTarefa{
+	int tipo;
+	int tempo;
 };
 
+struct TpFilaCirc{
+	TpTarefa fila[MAXFILA];
+	int fim, inicio, qtde;
+};
+
+void inicializar(TpFilaCirc &f);
+void inserir(TpFilaCirc &f, TpTarefa aux);
+TpTarefa retirar(TpFilaCirc &f);
+bool filaCheia(int qtde);
+bool filaVazia(int qtde);
+
 void inicializar(TpFilaCirc &f){
-	f.qtde = 0;
-	f.inicio = 0;
 	f.fim = -1;
+	f.inicio = 0;
+	f.qtde = 0;
 }
 
-bool filaCheia(int qtde){
-	return qtde == MAXFILA-1;
-}
-
-bool filaVazia(int qtde){
-	return qtde == 0;
-}
-
-void inserir(TpFilaCirc &f, int aux){
+void inserir(TpFilaCirc &f, TpTarefa aux){
 	if(f.fim == MAXFILA-1){
 		f.fim = 0;
 	}
 	else{
 		f.fim++;
 	}
+	
 	f.fila[f.fim] = aux;
 	f.qtde++;
 }
 
-int retirar(TpFilaCirc &f){
-	int aux = f.fila[f.inicio];
+TpTarefa retirar(TpFilaCirc &f){
+	TpTarefa aux = f.fila[f.inicio];
 	if(f.inicio == MAXFILA-1){
 		f.inicio = 0;
 	}
@@ -43,10 +46,10 @@ int retirar(TpFilaCirc &f){
 	return aux;
 }
 
-int primeiroFila(TpFilaCirc f){
-	return f.fila[f.inicio];
+bool filaCheia(int qtde){
+	return qtde == MAXFILA;
 }
 
-int ultimoFila(TpFilaCirc f){
-	return f.fila[f.fim];
+bool filaVazia(int qtde){
+	return qtde == 0;
 }
